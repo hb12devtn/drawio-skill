@@ -1,0 +1,11 @@
+graph TD
+    A[User visits site] --> B{Logged in?}
+    B -->|Yes| C[Show Dashboard]
+    B -->|No| D[Show Login Page]
+    D --> E[Enter Credentials]
+    E --> F{Valid?}
+    F -->|Yes| G[Create Session]
+    G --> C
+    F -->|No| H[Show Error]
+    H --> D
+    C --> I[Browse Content]

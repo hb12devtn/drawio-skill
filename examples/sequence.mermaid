@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant Client
+    participant API Gateway
+    participant Auth Service
+    participant Database
+
+    Client->>API Gateway: POST /login {email, password}
+    API Gateway->>Auth Service: Validate credentials
+    Auth Service->>Database: SELECT user WHERE email=?
+    Database-->>Auth Service: User record
+    Auth Service->>Auth Service: Verify password hash
+    Auth Service-->>API Gateway: JWT token
+    API Gateway-->>Client: 200 OK {token}
+
+    Client->>API Gateway: GET /profile (Bearer token)
+    API Gateway->>Auth Service: Verify JWT
+    Auth Service-->>API Gateway: User ID
+    API Gateway->>Database: SELECT profile WHERE user_id=?
+    Database-->>API Gateway: Profile data
+    API Gateway-->>Client: 200 OK {profile}

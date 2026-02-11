@@ -1,0 +1,17 @@
+## Org Chart
+# label: %name%<br><i style="color:gray;">%title%</i>
+# style: rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;
+# connect: {"from":"manager","to":"name","invert":true,"style":"curved=1;endArrow=blockThin;endFill=1;"}
+# layout: auto
+# nodespacing: 40
+# levelspacing: 60
+name,title,manager
+Alice Johnson,CEO,
+Bob Smith,CTO,Alice Johnson
+Carol Williams,CFO,Alice Johnson
+Dave Brown,VP Engineering,Bob Smith
+Eve Davis,VP Product,Bob Smith
+Frank Miller,Lead Engineer,Dave Brown
+Grace Lee,Senior Engineer,Dave Brown
+Hank Wilson,Finance Director,Carol Williams
+Ivy Chen,Accountant,Hank Wilson
